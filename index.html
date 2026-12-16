@@ -802,7 +802,7 @@ button,a{ -webkit-tap-highlight-color:transparent }
 
     /* Current Nepali BS Date Banner (Between Search Strip & Button 1) */
     #nepali-date {
-      display: none;
+      display: flex;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
@@ -3218,7 +3218,9 @@ body{background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65}
 .slogan-box{font-size:17px}.slogan-left{color:var(--blue)}.slogan-right{color:var(--red)}
 .hero-frame{padding:0;border:0;box-shadow:none;margin-bottom:16px}
 .hero-ratio{aspect-ratio:21/6;min-height:210px;border-radius:20px;background:linear-gradient(120deg,#102d50,#1d4d7a 60%,#397e9e)}
-.hero-overlay{padding:22px}.hero-muni{font-size:clamp(20px,3vw,30px);background:transparent;border:0}.hero-tag{background:rgba(255,255,255,.13)}
+.hero-slider-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 1s ease;z-index:1}
+.hero-slider-img.active{opacity:1}
+.hero-overlay{padding:22px;z-index:2}.hero-muni{font-size:clamp(20px,3vw,30px);background:transparent;border:0}.hero-tag{background:rgba(255,255,255,.13)}
 .hero-place{font-size:clamp(16px,2vw,21px)}
 .utility-strip{gap:10px;align-items:stretch}.scope{max-width:190px;border-radius:12px}.search-box{background:#fff;border:1px solid var(--soft);border-radius:12px;min-height:48px}.lang-chip{border-radius:12px;min-width:54px}
 #nepali-date{background:#fff;border:1px solid var(--soft);color:var(--muted);font-size:13px;border-radius:12px}
@@ -3347,10 +3349,9 @@ button,.neu-btn,.quick-action,.grid-tile{ -webkit-tap-highlight-color:transparen
 <button class="neu-btn scope" id="ward-profile-survey-btn" style="background:#0f766e;color:#fff;border:0" type="button">वडा प्रोफाइल</button>
 </div>
 <div class="neu-card hero-frame"><div class="hero-ratio">
-<img src="bokse_ward10_cover.jpg" alt="वडा नं. १० बक्सेको हवाई दृश्य" loading="lazy" decoding="async" class="hero-slider-img active">
-	<img src="23.png" alt="कभर फोटो २" loading="lazy" decoding="async" class="hero-slider-img">
-	<img src="24.jpg" alt="कभर फोटो ३" loading="lazy" decoding="async" class="hero-slider-img">
-	<img src="25.jpg" alt="कभर फोटो ४" loading="lazy" decoding="async" class="hero-slider-img">
+<img src="bokse_ward10_cover_sm.jpg" alt="वडा नं. १० बक्सेको हवाई दृश्य" loading="eager" decoding="async" class="hero-slider-img active">
+	<img src="bokse_valley_16x9.jpg" alt="बोक्से घाटी - कभर फोटो २" decoding="async" class="hero-slider-img">
+	<img src="bokse_temple_16x9.jpg" alt="बोक्से मन्दिर - कभर फोटो ३" decoding="async" class="hero-slider-img">
 <div class="hero-overlay">
 <div class="hero-muni">त्रियुगा नगरपालिका</div>
 <div><div class="hero-tag">वडा कार्यालय</div><div style="margin-top:8px"><span class="hero-ward">वडा नं. १०</span></div><div class="hero-place">बोक्से, गाईघाट - उदयपुर, कोशी प्रदेश</div></div>
@@ -3365,7 +3366,12 @@ button,.neu-btn,.quick-action,.grid-tile{ -webkit-tap-highlight-color:transparen
 <div class="neu-inset search-box"><span aria-hidden="true">🔍</span><input aria-label="खोज्नुहोस्" autocomplete="off" id="q" placeholder="सेवा वा बटन खोज्नुहोस्..." type="search"/></div>
 <button aria-label="भाषा परिवर्तन" class="neu-btn lang-chip" id="langBtn" type="button">EN</button>
 </div>
-<div aria-live="polite" id="nepali-date">नेपाल संवत: ११४७ थिंलाथ्व पञ्चमी - ५</div>
+<div id="nepali-date" aria-live="off">
+<span class="nd-month-day" id="nd-live-date">१६ डिसेम्बर २०२६</span>
+<span class="nd-weekday" id="nd-live-weekday">बुधबार</span>
+<span class="nd-time" id="nd-live-time">१०:००:००</span>
+<small id="nd-bs-ref" style="font-weight:600;color:var(--muted);letter-spacing:0">नेपाल संवत ११४७</small>
+</div>
 <div class="quick-actions" aria-label="मुख्य नागरिक सेवा">
 <button class="quick-action" type="button" onclick="showScreen('screen-wadapatra')"><span class="qa-icon">📜</span><span>नागरिक बडापत्र<small>सेवा र आवश्यक कागजात</small></span></button>
 <button class="quick-action" type="button" onclick="showScreen('screen-application')"><span class="qa-icon">📝</span><span>अनलाइन निवेदन<small>आवेदन प्रक्रिया</small></span></button>
@@ -3397,6 +3403,10 @@ button,.neu-btn,.quick-action,.grid-tile{ -webkit-tap-highlight-color:transparen
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0">
 	<a class="neu-btn wide" href="https://attendance.gov.np/" rel="noopener" style="margin:0" target="_blank"><span>🕘</span><span><strong>ई हाजिरी</strong></span></a>
 	<a class="neu-btn wide" href="https://www.facebook.com/triyugamun" rel="noopener" style="margin:0" target="_blank"><span>💬</span><span><strong>फेसबुक पेज</strong></span></a>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0">
+	<button class="neu-btn wide" id="datetime-btn" style="margin:0" type="button"><span>🕐</span><span><strong>मिति र समय</strong></span></button>
+	<button class="neu-btn wide" id="install-app-btn" style="margin:0" type="button"><span>📲</span><span><strong>एप इन्स्टल विधि</strong></span></button>
 </div>
 <footer class="app-footer">त्रियुगा न.पा. वडा नं. १०, बोक्से, उदयपुर</footer>
 <footer class="neu-card" style="margin:18px 0 8px;padding:16px;line-height:1.8">
@@ -3552,6 +3562,7 @@ var ARC="https://web.archive.org/web/20261016074657/https://www.triyugamun.gov.n
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function np(n){return String(n).replace(/\d/g,function(d){return "०१२३४५६७८९"[d]})}
 function showToast(msg){var t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}
+window.esc=esc; window.np=np; window.showToast=showToast;
 /* navigation stack */
 var stack=["screen-home"];
 window.showScreen=function(id,push){
@@ -3620,6 +3631,7 @@ var wardProfileSections=[
 function surveyPanel(){
  var h='<p>यो वडा नं. १० बोक्से केन्द्रित उम्मेदवारको अध्ययन तथा तथ्याङ्क संकलन कार्यपुस्तिका हो। प्रत्येक सूचकमा संख्या / विवरण, स्रोत, तथ्याङ्कको वर्ष र प्रमाणीकरण अवस्था भर्नुहोस्। सार्वजनिक वेबसाइटमा नदेखिएको तथ्याङ्कलाई अनुमान गरेर भरेको छैन।</p>';
  h+=card('📡 डिजिटल प्रोफाइलबाट तथ्याङ्क उपलब्धता — आधिकारिक स्रोत', '<div class="stat-grid"><div class="stat"><small>घरपरिवार (नगर)</small><div class="v">२५,२२९</div><small>त्रियुगा डिजिटल प्रोफाइल</small></div><div class="stat"><small>जनसंख्या (नगर)</small><div class="v">१,१५,१९६</div><small>पुरुष ५९,१५३ · महिला ५६,०१८</small></div></div><p><b>डिजिटल प्रोफाइलमा उपलब्ध तथ्याङ्क:</b> वडा-वार घरपरिवार तालिका (वडा १–१६); संस्थागत विवरणमा वडा-वार प्रसव, मृत्यु, विवाह, विवाह-विघटन, आन्तरिक प्रवास (आइन/बाइन); नगर-स्तरीय समग्र संख्या (घरपरिवार २५,२२९, जनसंख्या १,१५,१९६, पुरुष ५९,१५३, महिला ५६,०१८); जनसांख्यिकी, शिक्षा, स्वास्थ्य, आर्थिक, घर, कृषि, पशु/पक्षी/माछा/मौरीपालन श्रेणीहरू; GIS नक्शा, डिजिटल प्रोफाइल एप र विस्तृत तथ्याङ्क रिपोर्ट PDF।</p><p><b>वडा १० विवरण:</b> नगरपालिकाको आधिकारिक वेबसाइट र डिजिटल प्रोफाइलमा उपलब्ध नगर-स्तरीय तथ्याङ्क यहाँ प्रस्तुत छ। वडा-स्तरीय विशिष्ट अंकहरू (तथ्याङ्क) को लागि तलका लिंकहरू प्रयोग गर्नुहोस्।</p>'+linkList([["त्रियुगा नगरपालिका — डिजिटल प्रोफाइल (गृहपृष्ठ)","https://triyugamun.digitalprofile.com.np/"],["वडा-वार तथ्याङ्क (वडा १०) — डिजिटल प्रोफाइल","https://triyugamun.digitalprofile.com.np/ward-wise-info?ward=10"],["घरपरिवार तालिका (वडा-वार) — डिजिटल प्रोफाइल","https://triyugamun.digitalprofile.com.np/table1"],["संस्थागत विवरण (प्रसव/मृत्यु/प्रवास, वडा-वार) — डिजिटल प्रोफाइल","https://annex2-triyugamun.digitalprofile.com.np/insti/table1"],["त्रियुगा नगर नक्शा (GIS)","https://triyugamun.geoinfo.com.np/"],["डिजिटल प्रोफाइल मोबाइल एप (APK)","https://triyugamun.digitalprofile.com.np/app"],["तथ्याङ्क रिपोर्ट (PDF)","https://triyugamun.digitalprofile.com.np/download_report/triyugamun/report.pdf"]]));
+ h+=card('📈 वडा नं. १० (बोक्से) — वडागत जनसांख्यिकी र घरधुरी तथ्याङ्क', '<div class="stat-grid"><div class="stat"><small>कुल जनसंख्या</small><div class="v">९,१३६</div><small>पुरुष ४,६५० · महिला ४,४८५</small></div><div class="stat"><small>कुल घरपरिवार</small><div class="v">२,०४८</div><small>औसत ~४.५ जना/परिवार</small></div><div class="stat"><small>बालबालिका</small><div class="v">२,३०३</div><small>जनसंख्याको ~२५%</small></div><div class="stat"><small>वृद्ध (ज्येष्ठ)</small><div class="v">८६७</div><small>सामाजिक सुरक्षा सन्दर्भ</small></div><div class="stat"><small>बैदेशिक रोजगारी</small><div class="v">१,१०२</div><small>परिवार र रेमिट्यान्स सन्दर्भ</small></div><div class="stat"><small>अपाङ्ग व्यक्ति</small><div class="v">५८</div><small>परिचयपत्र/सेवा पहुँच सन्दर्भ</small></div></div><p><b>स्रोत:</b> त्रियुगा नगरपालिकाको डिजिटल प्रोफाइल — वडा-वार तथ्याङ्क पृष्ठ (वडा १–१६ माझ वडा नं. १० को पंक्ति)। यी समष्टिगत वडा-स्तरीय आंकडाहरू हुन्; व्यक्तिगत विवरण होइन।</p>'+linkList([["वडा-वार तथ्याङ्क (वडा १०) — डिजिटल प्रोफाइल","https://triyugamun.digitalprofile.com.np/ward-wise-info?ward=10"],["त्रियुगा नगरपालिका डिजिटल प्रोफाइल (गृहपृष्ठ)","https://triyugamun.digitalprofile.com.np/"]])+'<p class="note">यो संख्या डिजिटल प्रोफाइलमा प्रकाशित वडागत आंकडा हो; जनगणना वा अन्य स्रोतसँग फरक हुन सक्छ। पुनः प्रयोग गर्दा स्रोत पृष्ठबाट पुष्टि गर्नुहोस्।</p>');
  h+=card('📍 वडा नं. १० बाट हाल उपलब्ध आधिकारिक / ऐतिहासिक तथ्य', '<div class="stat-grid"><div class="stat"><small>वडा</small><div class="v">१०</div><small>बोक्से, गाईघाट</small></div><div class="stat"><small>ऐतिहासिक वडा सम्पर्क</small><div class="v" style="font-size:18px">९८५२८३१४६०</div><small>वडा नं. १० को प्रकाशित प्रोफाइल</small></div><div class="stat"><small>बजेट स्रोत</small><div class="v" style="font-size:15px">२०७५/७६</div><small>वडा नं. १० छुट्टै बजेट शीर्षक</small></div></div><p>पुरानो वडा प्रोफाइलमा वडा अध्यक्ष किरण पाण्डेको नाम उल्लेख छ। पुरानो वडा सम्पर्क र जनप्रतिनिधि विवरण हालको सम्पर्क/कार्यकाल हो भनी नमान्नुहोस्।</p><p><b>अभिलेखित सरसफाइ क्षेत्रहरू:</b> बजार क्षेत्र, संगम टोल पूर्व/पश्चिम, पिपलचोक–डिम्की, कञ्चनजङ्घा–साकेला टोल, जिल्ला प्रशासन कार्यालय–करमगाछी, खसी बजार नयाँ बस्ती, तरकारी बजार, प्रगति टोल–क्वार्टर लाइन, वावारानी मार्ग, धमला टोल, मित्र मार्ग, मोतिगडा, बगाहा–ढल्के देउरी, जलजले र राजावास–चुहाडे।</p>'+linkList([["वडा नं. १० को आधिकारिक बजेट तथा सरसफाइ अभिलेख","https://triyugamun.gov.np/ne/content/वडा-नं-१०-बजेट?page=2"],["वडा नं. १० का निर्वाचित प्रतिनिधि","https://triyugamun.gov.np/ne/elected-officials"],["वडा नं. १० का वर्तमान अध्यक्ष प्रोफाइल","https://triyugamun.gov.np/ne/content/श्री-किरण-पाण्डे"],["वडा नं. १० बजेट — नगर बजेट सूची","https://triyugamun.gov.np/ne/budget-program?page=2"],["नगरको नीति तथा कार्यक्रम / बजेट","https://triyugamun.gov.np/ne/budget-program"]]));
  h+=card('📊 जनसांख्यिक सन्दर्भ — स्रोत र वर्ष छुट्याएर', '<div class="stat-grid"><div class="stat"><small>जनगणना २०७८ · वडा १०</small><div class="v">८,२६५</div><small>२०२१ जनगणना-आधारित वडागत सूची</small></div><div class="stat"><small>पुरानो वडा प्रोफाइल</small><div class="v">८,३९४</div><small>नगरपालिकाको २०१८ मा प्रकाशित विवरण</small></div><div class="stat"><small>पुरानो वडा सम्पर्क</small><div class="v" style="font-size:18px">९८५२८३१४६०</div><small>हालको नम्बर भनी पुष्टि गरिएको छैन</small></div></div><p><b>महत्त्वपूर्ण:</b> ८,२६५ нь २०२१ जनगणना-आधारित सार्वजनिक वडागत सूचीमा देखिएको संख्या हो। ८,३९४ नगरपालिकाको पुरानो वडा पृष्ठमा प्रकाशित ऐतिहासिक संख्या हो। यी फरक वर्ष/स्रोतका तथ्य हुन्; एउटालाई अर्कोको विकल्प वा हालको प्रत्यक्ष गणना मानिएको छैन।</p><p><b>नगरपालिका सन्दर्भ:</b> त्रियुगा नगरपालिका १६ वडामा विभाजित छ। नगरपालिकाको बजेट तथा कार्यक्रम पृष्ठमा आ.व. २०८२/८३ का बजेट/नीति कागजात र आ.व. २०८३/८४ का नीति तथा आय–व्यय अनुमान शीर्षक प्रकाशित छन्। वडा १० को छुट्टै चालु विनियोजन/खर्च रकम यहाँ पुष्टि नभएकाले रकम प्रविष्ट गरिएको छैन।</p>'+linkList([["नगरपालिकाको आधिकारिक वडा प्रोफाइल","https://triyugamun.gov.np/en/ward-profile"],["वडा नं. १० — पुरानो आधिकारिक वडा विवरण","https://www.triyugamun.gov.np/ne/node/311"],["२०२१ जनगणना-आधारित वडागत जनसंख्या सूची","https://www.nepalnext.com/sajha/udayapur-triyuga"],["नगरपालिकाको बजेट तथा कार्यक्रम पृष्ठ","https://www.triyugamun.gov.np/en/budget-program"],["त्रियुगा नगरपालिका डिजिटल प्रोफाइल","https://triyugamun.digitalprofile.com.np/"]]));
  h+=card('🧭 तथ्याङ्क संकलनको अवस्था र नियम','<p><b>स्थिति संकेत:</b> उपलब्ध सरकारी अभिलेख · स्थलगत सर्वेक्षण आवश्यक · कार्यालयबाट माग्नुपर्ने · पुष्टि गर्नुपर्ने · लागू हुँदैन।</p><p>प्रत्येक अभिलेखमा स्रोत संस्था, कागजातको नाम, प्रकाशन वर्ष, संकलन मिति, गणना एकाइ, जिम्मेवार संकलक र प्रमाणित गर्ने अधिकारी उल्लेख गर्नुहोस्। संवेदनशील व्यक्तिगत विवरण सार्वजनिक ड्यासबोर्डमा नदेखाउनुहोस्।</p>');
@@ -3694,6 +3706,56 @@ document.getElementById("admin-login-btn").onclick=function(){showScreen("screen
 document.getElementById("q").addEventListener("input",function(){var q=this.value.trim().toLowerCase();document.querySelectorAll("[data-menu]").forEach(function(b){b.style.display=!q||b.textContent.toLowerCase().indexOf(q)>=0?"":"none"});document.getElementById("home-btn-1").style.display=!q||"नागरिक बडापत्र सेवा कागजात".indexOf(q)>=0?"":"none"});
 document.getElementById("langBtn").onclick=function(){showToast("अंग्रेजी अनुवाद अर्को चरणमा थपिनेछ।")};
 var _svcFilter=document.getElementById("service-filter");if(_svcFilter)_svcFilter.addEventListener("input",function(){var q=this.value.trim().toLowerCase();document.querySelectorAll("#service-cards details").forEach(function(d){d.style.display=!q||d.textContent.toLowerCase().indexOf(q)>=0?"":"none"})});
+
+/* ── Live date/time banner ───────────────────────────────────────────── */
+(function liveDateTime(){
+  var months=["जनवरी","फेब्रुअरी","मार्च","एप्रिल","मे","जुन","जुलाई","अगस्ट","सेप्टेम्बर","अक्टोबर","नोभेम्बर","डिसेम्बर"];
+  var days=["आइतबार","सोमबार","मङ्गलबार","बुधबार","बिहीबार","शुक्रबार","शनिबार"];
+  var ndDate=document.getElementById("nd-live-date"),ndDay=document.getElementById("nd-live-weekday"),ndTime=document.getElementById("nd-live-time");
+  function tick(){
+    var d=new Date();
+    if(ndDate)ndDate.textContent=np(d.getDate())+" "+months[d.getMonth()]+" "+np(d.getFullYear());
+    if(ndDay)ndDay.textContent=days[d.getDay()];
+    if(ndTime)ndTime.textContent=np(String(d.getHours()).padStart(2,"0"))+":"+np(String(d.getMinutes()).padStart(2,"0"))+":"+np(String(d.getSeconds()).padStart(2,"0"));
+    var cd=document.getElementById("clock-card-time");
+    if(cd)cd.textContent=days[d.getDay()]+", "+np(d.getDate())+" "+months[d.getMonth()]+" "+np(d.getFullYear())+"  ·  "+np(String(d.getHours()).padStart(2,"0"))+":"+np(String(d.getMinutes()).padStart(2,"0"))+":"+np(String(d.getSeconds()).padStart(2,"0"));
+  }
+  tick();
+  setInterval(tick,1000);
+})();
+
+document.getElementById("datetime-btn").onclick=function(){
+  var html=card("🕐 मिति र समय",
+    '<div style="text-align:center;padding:18px 0;margin:8px 0;background:linear-gradient(120deg,#fff5f7,#eff6ff,#ecfdf5);border-radius:12px;border:2px solid transparent;background-clip:padding-box;border-image:1">'+
+    '<div style="font-size:32px;font-weight:800;color:#1d4ed8;margin-bottom:4px" id="clock-card-time">…</div>'+
+    '<small style="color:var(--muted);font-size:13px">नेपाल संवत ११४७ · यो समय यहाँको डिभाइसमा आधारित छ</small>'+
+    '</div>'+
+    '<p style="font-size:13.5px;line-height:1.8;color:var(--muted);margin:0">यो पोर्टल डिभाइसको स्थानीय समय प्रदर्शन गर्छ। नेपाली समय (NPT, UTC+5:45) र डिभाइस समय बीचको अन्तर यदि छ भने डिभाइस सेटिङसम्म पहाल्नुहोस्।</p>');
+  openDynamic("🕐 मिति र समय",html);
+};
+
+document.getElementById("install-app-btn").onclick=function(){
+  var html=card("📲 एप कसरी इन्स्टल गर्ने",
+    '<div class="note" style="margin:0 0 14px">यो एप PWA (Progressive Web App) हो — इन्स्टल गर्न बिना Play Store वा App Store, होम स्क्रिनमा छोटोमार्गी (shortcut) थप्नुहोस्।</div>'+
+    '<div style="margin-bottom:14px"><h3 style="font-size:14px;font-weight:700;color:var(--accent-blue);margin:0 0 6px">🤖 एण्ड्रोजन (Chrome)</h3><ol style="margin:0;padding-left:18px;font-size:13.5px;line-height:2">'+
+    '<li>Chrome ब्राउजरमा यो वेबपेज खोल्नुहोस्</li>'+
+    '<li>दायाँ माथिको <b>मेनु (⋮)</b> बटन थिच्नुहोस्</li>'+
+    '<li><b>"Home screen मा थप्नुहोस्"</b> वा <b>"Add to Home screen"</b> छान्नुहोस्</li>'+
+    '<li>नाम राख्नुहोस् र <b>Add / थप्नुहोस्</b> थिच्नुहोस्</li>'+
+    '<li>होम स्क्रिनमा नयाँ इकन देखिन्छ — ट्याप गरेर एप खोल्न सकिन्छ</li></ol></div>'+
+    '<div style="margin-bottom:14px"><h3 style="font-size:14px;font-weight:700;color:#0f766e;margin:0 0 6px">🍎 iOS / iPhone (Safari)</h3><ol style="margin:0;padding-left:18px;font-size:13.5px;line-height:2">'+
+    '<li>Safari ब्राउजरमा यो वेबपेज खोल्नुहोस्</li>'+
+    '<li>तलको <b>साझेदारी (Share) बटन</b> थिच्नुहोस्</li>'+
+    '<li><b>"Home Screen मा थप्नुहोस्"</b> छान्नुहोस्</li>'+
+    '<li>नाम राख्नुहोस् र <b>Add</b> थिच्नुहोस्</li>'+
+    '<li>होम स्क्रिनमा एप इकन देखिन्छ</li></ol></div>'+
+    '<div style="margin-bottom:14px"><h3 style="font-size:14px;font-weight:700;color:var(--purple);margin:0 0 6px">💻 क्याम्प्युटर / डेस्कटप</h3><ol style="margin:0;padding-left:18px;font-size:13.5px;line-height:2">'+
+    '<li>ब्राउजरमा यो पहेज खोल्नुहोस्</li>'+
+    '<li>URL बारको दायाँ पक्षमा <b>इन्स्टल / Install</b> बटन देखिन्छ</li>'+
+    '<li>थिच्नुहोस् — यो एप एउटा एपको जस्तो खोल्नेछ</li></ol></div>'+
+    '<p style="font-size:12.5px;color:var(--muted);line-height:1.8;margin:0">सूचना: यो एपले अफलाइन कार्य गर्न सेवा वर्क्यार र म्यानिफेस्ट आवश्यक पर्छ — यी फाइल (manifest.webmanifest, service-worker.js) उपलब्ध भएपछि पूर्ण PWA स्थापना सकिनेछ। हाललाई होम स्क्रिन छोटोमार्गी मार्फत एप खोल्न सकिन्छ।</p>');
+  openDynamic("📲 एप कसरी इन्स्टल गर्ने",html);
+};
 
 })();
 </script>
